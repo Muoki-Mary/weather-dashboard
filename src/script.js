@@ -22,15 +22,17 @@ function getWeather() {
                 displayWeather(data);
                 // save to browser storage
                 localStorage.setItem('weather', JSON.stringify(data));
+            } else if (data.cod == '404') {
+                alert('City not found. Please check the spelling.');
             } else {
-                alert('City not found!');
+                alert('Something went wrong. Please try again.');
             }
             document.getElementById('searchBtn').innerHTML = 'Get Weather';
             document.getElementById('searchBtn').disabled = false;
         })
         .catch(function(error) {
             console.log(error);
-            alert('Error getting weather');
+            alert('Unable to get weather data. Check your internet connection.');
             document.getElementById('searchBtn').innerHTML = 'Get Weather';
             document.getElementById('searchBtn').disabled = false;
         });
