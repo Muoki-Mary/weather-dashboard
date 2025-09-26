@@ -22,6 +22,8 @@ function getWeather() {
                 displayWeather(data);
                 // save to browser storage
                 localStorage.setItem('weather', JSON.stringify(data));
+                // clear search box for next search
+                document.getElementById('cityInput').value = '';
             } else if (data.cod == '404') {
                 alert('City not found. Please check the spelling.');
             } else {
