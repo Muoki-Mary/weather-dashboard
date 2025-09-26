@@ -1,7 +1,7 @@
 var apiKey = 'cbda813a845233155fae5a1cccab34f3';
 
 function getWeather() {
-    var city = document.getElementById('cityInput').value;
+    var city = document.getElementById('cityInput').value.trim();
     if (city == '') {
         alert('Please enter a city name');
         return;
